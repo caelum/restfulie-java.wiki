@@ -1,8 +1,3 @@
-<div style=""width:336px; background-position: -6px 0; background-repeat: no-repeat: dysplay:block; position:absolute
-src="http://restfulie.caelumobjects.com/images/restfulieSprites-trans.png">
-
-</div>
-
 # Getting started
 
 Suppose you have an uri (entry point) that returns an xml representing an order you have made. The Xml have two hypermedia links to be consumed. If you wanna pay for the order, you have to make an POST request to the link returned or and DELETE request canceling it.
