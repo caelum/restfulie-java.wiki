@@ -24,3 +24,13 @@ Paying:
   //through the resource we can choose between the links options, like paying with the card information
   resource(order).getLink("payment").follow().post(new Card(444));
 </pre>
+
+Cancelling:
+<pre>
+  Response response = Restfulie.at("http://caelum.com.br/orders/1").accept("application/xml").get();
+  Order order = response.getResource();
+  //the difference from the payment process is that we choose for the cancel link and sent an DELETE request
+  resource(order).getLink("cancel").follow().delete();
+</pre>
+
+You can have futher details at the wiki contents.
