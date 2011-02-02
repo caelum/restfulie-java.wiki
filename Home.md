@@ -6,7 +6,7 @@ Here is how to do it with Restfulie java implementation.
 Suppose you have an uri (entry point) that returns an xml representing an order you have made. The Xml have two hypermedia links to be consumed. If you wanna pay for the order, you have to make an POST request to the link returned or and DELETE request canceling it.
 
 The xml would be as follow:
-<pre>
+
 <order xmlns:atom="http://www.w3.org/2005/Atom">
 	<name>rails training</name>
 	<description>REST training</description>
@@ -14,7 +14,7 @@ The xml would be as follow:
         <atom:link rel="cancel" href="http://www.caelum.com.br/orders/1" />
 	<atom:link rel="payment" href="http://www.caelum.com.br/orders/1/payment" />
 </order>
-</pre>
+
 
 What we need to do is use Restfulie to make the request, informing the entry point.
 
