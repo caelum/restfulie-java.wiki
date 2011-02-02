@@ -1,7 +1,7 @@
 Care about using the web for real? Wanna write java clients to consume hypermedia links?
 Here is how to do it with Restfulie java implementation.
 
-h1. Getting started
+# Getting started
 
 Suppose you have an uri (entry point) that returns an xml representing an order you have made. The Xml have two hypermedia links to be consumed. If you wanna pay for the order, you have to make an POST request to the link returned or and DELETE request canceling it.
 
