@@ -1,3 +1,6 @@
+<div style=""width:336px; background-position: -6px 0; background-repeat: no-repeat: dysplay:block;>
+![restfulie](http://restfulie.caelumobjects.com/images/restfulieSprites-trans.png)
+</div>
 
 
 # Getting started
