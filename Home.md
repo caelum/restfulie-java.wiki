@@ -1,4 +1,4 @@
-![restfulie](http://restfulie.caelumobjects.com/images/restfulieSprites-trans.png)
+
 
 # Getting started
 
