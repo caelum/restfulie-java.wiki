@@ -1,5 +1,4 @@
-Care about using the web for real? Wanna write java clients to consume hypermedia links?
-Here is how to do it with Restfulie java implementation.
+![restfulie](http://restfulie.caelumobjects.com/images/restfulieSprites-trans.png)
 
 # Getting started
 
