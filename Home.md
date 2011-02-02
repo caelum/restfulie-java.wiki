@@ -1,4 +1,5 @@
-<div style=""width:336px; background-position: -6px 0; background-repeat: no-repeat: dysplay:block;>
+<div style=""width:336px; background-position: -6px 0; background-repeat: no-repeat: dysplay:block; position:absolute
+src="http://shared2.pragprog.com/images/covers/190x228/achbd.jpg">
 ![restfulie](http://restfulie.caelumobjects.com/images/restfulieSprites-trans.png)
 </div>
 
