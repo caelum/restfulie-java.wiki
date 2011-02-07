@@ -35,6 +35,7 @@ Restfulie server side is provided through the VRaptor an simple and expressive M
 This is a simple example how to make your controls available to your resource consumers. First configure your controller to respond to the media types you want to support, for example xml, json and atom:
 
 <pre>
+@Resource
 public class OrdersController {
 
     private Result result;
@@ -66,8 +67,8 @@ public class Order implements HypermediaResource {
        //getters and setters
 
         public void configureRelations(RelationBuilder builder) {
-		builder.relation("self").uses(OrdersController.class).show(id);
-                builder.relation("payment").uses(OrdersController.class).payment(id);
+             builder.relation("self").uses(OrdersController.class).show(id);
+             builder.relation("payment").uses(OrdersController.class).payment(id);
 	}
 }
 </pre>
