@@ -3,8 +3,8 @@
 A Restful application should support hypermedia content, and following this constraint, a typical resource representing an order in xml would add controls (links or forms) so clients can navigate through your service protocol (in this case, make a payment):
 
 	<order xmlns:atom="http://www.w3.org/2005/Atom">
-		<product>rails training</product>product>
-		<product>REST training</product>product>
+		<name>rails training</name>
+		<description>REST training</description>
 		<price>512.45</price>price>
 		<atom:link rel="self" href="http://www.caelum.com.br/orders/1" />
 		<atom:link rel="payment" href="http://www.caelum.com.br/orders/1/payment" />
@@ -15,8 +15,8 @@ Or an <b>example</b> of a valid json representation with hypermedia:
 
 <pre>
 { "order" : {
-		"product" : "rails training",
-		"product" : "rest training",
+		"name" : "rails training",
+		"description" : "rest training",
 		"price" : "512.45"
 		"links" : {
 			"link" : { "rel" : "self", "href" : "http://www.caelum.com.br/orders/1"},
@@ -34,6 +34,7 @@ Last of all, one could add the links on the Link header of the http response:
 Restfulie server side is provided through the VRaptor an simple and expressive MVC framework .
 This is a simple example how to make your controls available to your resource consumers. First configure your controller to respond to the media types you want to support, for example xml, json and atom:
 
+<pre>
 public class OrdersController {
 
     private Result result;
@@ -50,33 +51,44 @@ public class OrdersController {
 
 }
 
-VRaptor will use XStream to serialize the order object correctly. Although XStream can easily generate xml or json for us, we have to configure our object so that VRaptor can configure XStream to generate the hypermedia controls.
+</pre>
 
+VRaptor will use XStream to serialize the order object in such representation. Although XStream can easily generate it for us with any further configuration, our object need to implement the HypermediaResource interface so that it can configure the hypermedia links.
+
+<pre>
 public class Order implements HypermediaResource {
+
+       private Long id;
+       private String name;
+       private String description;
+       private Double price;
+
+       //getters and setters
 
         public void configureRelations(RelationBuilder builder) {
 		builder.relation("self").uses(OrdersController.class).show(id);
                 builder.relation("payment").uses(OrdersController.class).payment(id);
 	}
 }
-
+</pre>
 
 ## Client side
 
 If you use Restfulie to access such a resource, there will be one entry point and all it's interactions will be driven by hypermedia links:<br/><br/>
 	
 <pre>
-# retrieves the resource through GET: the entry point
-response = Restfulie.at(resource_uri).get
-order = response.resource
+// retrieves the response through GET: the entry point
+Response responde = Restfulie.at(resource_uri).accepts("application/xml").get();
+// and with get the resource from it
+Order order = Response.getResource();
 
-puts "Order price is #{order.price}"
+System.out.println("Order price is " + order.getPrice();
 
 # sends a post request to create a payment
-order.links.payment.follow.post { :card => 4444, :amount => order.cost}
+resource(order).getLink("payment").follow().post(new Card(4444));
 
 # sends a delete request to cancel the order
-order.links.self.follow.delete
+resource(order).getLink("self").delete();
 </pre>
 
 This should be all. Requesting the order with the header Accept or the extension xml should get you back a hypermedia supported xml file. With the json and atom versions everything should work accordingly.
