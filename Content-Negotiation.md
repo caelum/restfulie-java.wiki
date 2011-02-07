@@ -59,4 +59,4 @@ the handling() method as a shortcut for it.</p>
 
 <p>The client will automatically check if any of the media types supported by the service (through the Accept response header) is supported by the client itself, if so, it will re-send the response using the new media type.</p>
 
-<p>Look at the features [page](https://github.com/caelum/restfulie-java/wiki/Features) for more details.</p>
+<p>Look at the features <a hred="https://github.com/caelum/restfulie-java/wiki/Features">page</a> for more details.</p>
