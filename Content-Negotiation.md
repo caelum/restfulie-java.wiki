@@ -1,6 +1,6 @@
 #Content Negotiation
 
-h3>Client side content negotiation</h3>
+<h3>Client side content negotiation</h3>
 	
 <p>By default, all Restfulie client requests will not add anything to the Accept header so the server is free to provide the representation using any media type:</p>
 
@@ -10,10 +10,11 @@ Hotel hotel = reponse.getResource();
 System.out.println(hotel.getName());
 </pre>
 
-<p>By executing the above code, the client is unaware of which media type was used. Typical clients <b>will</b> notify its client API (Restfulie) which media types it is capable of handling. The following source code shows how to add the Accept header with two options, json:</p>
+<p>By executing the above code, the client is unaware of which media type was used. Typical clients <b>will</b> notify its client API (Restfulie) which media types it is capable of handling. The following source code shows how to add the Accept header with the json option:</p>
 
 <pre>
-	Response response = Restfulie.at("http://myhotels.caelum.com/1").accepts("application/json").get()
+        //The accept method put the media type on the request header, informing the server about which type it can handle
+	Response response = Restfulie.at("http://myhotels.caelum.com/1").accept("application/json").get()
 	// print the media type used to produce the response
 	System.out.println(response.getHeaders("Content-type"));
 
@@ -21,18 +22,17 @@ System.out.println(hotel.getName());
 	System.out.println(hotel.getName());
 </pre>
 
-<p>The client can use the 'Content-type' http reader to communicate with the server showing the how the information been sent is represented.</p>
+<p>The client can also use the 'Content-type' http reader to communicate with the server about the media type which the the information been sent is represented.</p>
 
 <pre>
-	Card card = new Card(4444);
-	// The card information will be sent as an xml, and the server will be aware of it throught Content-type
-	Response response = Restfulie.at("http://myhotels.caelum.com/1").as("application/xml").accept("application/json").post(card)
-	// print the media type used to produce the response
-	System.out.println(response.getHeader("Content-type"));
+Card card = new Card(4444);
+// The as() method will set the content type of the information been sent, this example sent the card as an xml  
+// but expect an anwser as json
+Response response = Restfulie.at("http://myhotels.caelum.com/1").as("application/xml").accept("application/json").post(card)
 </pre>
 
 <p>If both Content-type and Accept must be informated as above, and with the same representation, you can use
-a shortcut for it.</p>
+the handling() method as a shortcut for it.</p>
 <pre>
 	Card card = new Card();
 	// The handling() method will add application/xml for both Accept/Content-type header	
@@ -44,7 +44,7 @@ a shortcut for it.</p>
 
 <h3>Media types supported</h3>
 
-<p>Currently Restfulie Java supports the default xml, json representations. 
+<p>Currently Restfulie Java supports the default xml and json representations. 
 
 <h3>Custom media types on the client side</h3>
 
@@ -59,6 +59,4 @@ a shortcut for it.</p>
 
 <p>The client will automatically check if any of the media types supported by the service (through the Accept response header) is supported by the client itself, if so, it will re-send the response using the new media type.</p>
 
-<p>Look at the features <a href="<%= url_for :controller => 'java' , :action => 'features' %>">page</a> for more details.</p>
-
-<br/><br/><br/><br/>
+<p>Look at the features [page](https://github.com/caelum/restfulie-java/wiki/Features) for more details.</p>
