@@ -6,7 +6,7 @@ Welcome to Restfulie's Wikie and Documentation
 
 ## Support
 
-[[Mailing lists]]h(ttps://github.com/caelum/restfulie-java/wiki/Mailing-lists)
+[[Mailing lists]](https://github.com/caelum/restfulie-java/wiki/Mailing-lists)
 
 [IRC channel](http://webchat.freenode.net/?channels=restfulie)
 
