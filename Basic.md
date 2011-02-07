@@ -78,18 +78,26 @@ public class Order implements HypermediaResource {
 If you use Restfulie to access such a resource, there will be one entry point and all it's interactions will be driven by hypermedia links:<br/><br/>
 	
 <pre>
-// retrieves the response through GET: the entry point
-Response responde = Restfulie.at(resource_uri).accepts("application/xml").get();
-// and with get the resource from it
-Order order = Response.getResource();
 
-System.out.println("Order price is " + order.getPrice();
-
-# sends a post request to create a payment
-resource(order).getLink("payment").follow().post(new Card(4444));
-
-# sends a delete request to cancel the order
-resource(order).getLink("self").delete();
+	//gettin an instance of restfulie
+	Restfulie restfulie = Restfulie.custom();
+	//It will register the Order class on the XML media type, so that it will be able to convert it.
+	restfulie.getMediaTypes().register(new XmlMediaType().withTypes(Order.class))
+	
+	//retrieves the resource through GET: the entry point
+	Response response = restfulie.at("entry point").accept("application/xml").get();
+	//the resource method understand the xml and return the Order object previous registered	
+	Order order = response.getResource();
+	
+	//print the order price
+	System.out.println(order.getPrice());
+	
+	//send a post request to create a payment
+	Payment payment = new Payment(new Card(444), new Amount(order.getCost()));
+	resource(order).link("payment").follow().post(payment);
+	
+	//send a delete request to cancel the order
+	resource(order).link("cancel").follow().delete();
 </pre>
 
 This should be all. Requesting the order with the header Accept or the extension xml should get you back a hypermedia supported xml file. With the json and atom versions everything should work accordingly.
