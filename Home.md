@@ -2,7 +2,7 @@ Welcome to Restfulie's Wikie and Documentation
 
 ## Content
 
-[[Videos]]
+[[Videos]] https://github.com/caelum/restfulie-java/wiki/Videos
 
 ## Support
 
