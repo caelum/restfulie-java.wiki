@@ -10,12 +10,12 @@ Welcome to Restfulie's Wikie and Documentation
 
 [IRC channel](http://webchat.freenode.net/?channels=restfulie)
 
-[Issue tracker](http://restfulie.lighthouseapp.com/)
+[Issue tracker](https://github.com/caelum/restfulie-java/issues)
 
 [All wiki pages](https://github.com/caelum/restfulie-java/wiki/_pages)
 
 ## Contributing
 
-[[Contributing-to-Restfulie-Rails]]
+[[Contributing-to-Restfulie-Java]]
 
-[Feedback on Restfulie and VRaptor](https://github.com/caelum/restfulie/wiki/Feedback)
+[Feedback on Restfulie and VRaptor](https://github.com/caelum/restfulie-java/wiki/Feedback)
