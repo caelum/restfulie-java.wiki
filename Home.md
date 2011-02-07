@@ -1,8 +1,6 @@
 Welcome to Restfulie's Wikie and Documentation
 
 ## Content
-## Content
-
 <table>
     <tr>
         <td>Java</td>
@@ -33,6 +31,8 @@ Welcome to Restfulie's Wikie and Documentation
 #External Documentation
 
 [[Videos]] https://github.com/caelum/restfulie-java/wiki/Videos
+[[VRaptor]]
+[[Caelum Objects Blog]]
 
 ## Support
 
