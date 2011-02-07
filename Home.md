@@ -31,7 +31,9 @@ Welcome to Restfulie's Wikie and Documentation
 #External Documentation
 
 [[Videos]] https://github.com/caelum/restfulie-java/wiki/Videos
+
 [[VRaptor]]
+
 [[Caelum Objects Blog]]
 
 ## Support
