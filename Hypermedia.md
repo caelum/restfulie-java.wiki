@@ -85,14 +85,14 @@ You can see an example of a full client navigating through links in the examples
 If your service provides a link header such as:
 
 <pre>
-Link: <http://amundsen.com/examples/mazes/2d/ten-by-ten/0:north>; rel="start"; type="application/xml"
+Link: \<http://amundsen.com/examples/mazes/2d/ten-by-ten/0:north\>; rel="start"; type="application/xml"
 </pre>
 
 This header can be accessed by using the headers.getLink("rel") and headers.getLinks() methods:
 
 <pre>
 Response response = Restfulie.at(uri).get();
-puts response.getHeaders().link("start").getHref();
+System.out.println(response.getHeaders().link("start").getHref());
 
 # following the link
 Resource resource = response.getResource();
