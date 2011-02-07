@@ -18,7 +18,6 @@ Response response = Restfulie.at(uri).accept("application/xml").get();
 System.out.println(response.getBody());
 </pre>
 
-<pre>
 <order>
 	<link rel='payment' href='http://store.caelum.com.br/orders/2345/payment' />
 	<items>
@@ -28,7 +27,6 @@ System.out.println(response.getBody());
 	</items>
 	<price>1235.4</price>
 </order>
-</pre>
 
 <pre>
 System.out.println(response.getCode()); // 200
@@ -47,8 +45,6 @@ type handler at the mailing list.
 
 For representations that contain link elements in its body, such as this one in xml:
 
-<pre>
-
 <order>
 	<link rel='payment' href='http://store.caelum.com.br/orders/2345/payment' />
 	<items>
@@ -59,7 +55,6 @@ For representations that contain link elements in its body, such as this one in 
 	<price>1235.4</price>
 </order>
 
-</pre>
 
 This link can be accessed by unmarshalling the resource and then accessing the link itself:
 
@@ -84,9 +79,8 @@ You can see an example of a full client navigating through links in the examples
 
 If your service provides a link header such as:
 
-<pre>
-Link: \<http://amundsen.com/examples/mazes/2d/ten-by-ten/0:north\>; rel="start"; type="application/xml"
-</pre>
+
+Link: <http://amundsen.com/examples/mazes/2d/ten-by-ten/0:north>; rel="start"; type="application/xml"
 
 This header can be accessed by using the headers.getLink("rel") and headers.getLinks() methods:
 
