@@ -14,9 +14,11 @@ giving back a hypermedia aware object. The following example shows a typical res
 a xml request:
 
 <pre>
-Response response = Restfulie.at(uri).accepts("application/xml").get();
+Response response = Restfulie.at(uri).accept("application/xml").get();
 System.out.println(response.getBody());
-<%=html("
+</pre>
+
+<pre>
 <order>
 	<link rel='payment' href='http://store.caelum.com.br/orders/2345/payment' />
 	<items>
@@ -26,7 +28,9 @@ System.out.println(response.getBody());
 	</items>
 	<price>1235.4</price>
 </order>
-")%>
+</pre>
+
+<pre>
 System.out.println(response.getCode()); // 200
 System.out.println(response.headers('Content-Type')); //'application/xml'
 Order oder = response.getResourse();
@@ -44,7 +48,7 @@ type handler at the mailing list.
 For representations that contain link elements in its body, such as this one in xml:
 
 <pre>
-<%=html("
+
 <order>
 	<link rel='payment' href='http://store.caelum.com.br/orders/2345/payment' />
 	<items>
@@ -54,18 +58,17 @@ For representations that contain link elements in its body, such as this one in 
 	</items>
 	<price>1235.4</price>
 </order>
-")%>
+
 </pre>
 
 This link can be accessed by unmarshalling the resource and then accessing the link itself:
 
 <pre>
 Response response = Restfulie.at(uri).get();
-
 //follow the payment link within the order
 Order order = response.getResource();
 // the resource method is staticaly imported from ...
-resource(order).link("payment").follow().get();
+resource(order).getLink("payment").follow().get();
 
 //will print the payment body
 System.out.println(order.response.getBody());
@@ -85,7 +88,7 @@ If your service provides a link header such as:
 Link: <http://amundsen.com/examples/mazes/2d/ten-by-ten/0:north>; rel="start"; type="application/xml"
 </pre>
 
-This header can be accessed by using the headers.link and links method:
+This header can be accessed by using the headers.getLink("rel") and headers.getLinks() methods:
 
 <pre>
 Response response = Restfulie.at(uri).get();
@@ -93,5 +96,5 @@ puts response.getHeaders().link("start").getHref();
 
 # following the link
 Resource resource = response.getResource();
-Response anotherResponse = resource.headers.link("start").follow().get();
+Response anotherResponse = resource.getHeaders.getLink("start").follow().get();
 </pre>
