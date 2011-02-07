@@ -12,7 +12,7 @@ Welcome to Restfulie's Wikie and Documentation
 
 [Issue tracker](http://restfulie.lighthouseapp.com/)
 
-[All wiki pages](https://github.com/caelum/restfulie/wiki/_pages)
+[All wiki pages](https://github.com/caelum/restfulie-java/wiki/_pages)
 
 ## Contributing
 
