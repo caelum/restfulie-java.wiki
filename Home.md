@@ -1,4 +1,4 @@
-Welcome to Restfulie's Wikie and Documentation
+#Welcome to Restfulie's Wikie and Documentation
 
 ## Content
 <table>
@@ -18,13 +18,13 @@ Welcome to Restfulie's Wikie and Documentation
    <td><a href="https://github.com/caelum/restfulie-java/wiki/java_client">Server</a></td>
  </tr>
  <tr>
-   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_client">Content Negociation</a></td>
+   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_content_negociation">Content Negociation</a></td>
  </tr>
  <tr>
-   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_client">Hypermedia</a></td>
+   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_hypermedia">Hypermedia</a></td>
  </tr>
  <tr>
-   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_client">Features</a></td>
+   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_features">Features</a></td>
  </tr>
 </table>
 
