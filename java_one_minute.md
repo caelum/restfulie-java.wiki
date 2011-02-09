@@ -4,7 +4,7 @@ Let's write an simple application, that render an item resource represented as x
 # Server side
 Download VRaptor blank application, so that you have the server application with all jars configured and ready to start.
 First we will create a VRaptor controller, on it we will say which uri we may respond, and how will the items be returned.
-At this example we will use an class to simulate the database, you can have it at <a>Database.java<a/>.
+At this example we will use an class to simulate the database, you can have it at <a href='https://gist.github.com/817769'>Database.java<a/>.
 <pre>
    @Resource
    public class ItemsController {
