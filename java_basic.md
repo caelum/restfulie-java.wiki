@@ -31,8 +31,9 @@ Last of all, one could add the links on the Link header of the http response:
 `<%= html 'Link: <http://www.caelum.com.br/orders/1>; rel="self", <http://www.caelum.com.br/orders/1/payment>; rel="payment"' %>`
 
 ## Server side
-Restfulie server side is provided through the VRaptor an simple and expressive MVC framework .
-This is a simple example how to make your controls available to your resource consumers. First configure your controller to respond to the media types you want to support, for example xml, json and atom:
+Restfulie server side is provided through the VRaptor a simple and expressive MVC framework .
+This is a simple example how to make your controllers available to your resource consumers. When returning a resource you
+are able to say which media type should be used i.e "application/xml".
 
 <pre>
 @Resource
@@ -46,15 +47,14 @@ public class OrdersController {
 
     public void show(Long id){
        Order order = new OrderDAO().load(id);
-       // you could choose json() also
+       // vraptor will serialize the order as an json() format
        result.use(json()).from(order).serialize();
     }
 
 }
-
 </pre>
 
-VRaptor will use XStream to serialize the order object in such representation. Although XStream can easily generate it for us with any further configuration, our object need to implement the HypermediaResource interface so that it can configure the hypermedia links.
+VRaptor uses XStream to serialize the order object based on the given representation. Although XStream can easily generate it for us with any further configuration, we must configure our object to generate the hypermedia links. For it we need to implement the HypermediaResource interface.
 
 <pre>
 public class Order implements HypermediaResource {
@@ -65,8 +65,10 @@ public class Order implements HypermediaResource {
        private Double price;
 
        //getters and setters
-
+        
+        //Through the builder object we are able to configure which hypermedia links will be returned with our resource
         public void configureRelations(RelationBuilder builder) {
+             //with an easier to read DSL we can easily configure our links
              builder.relation("self").uses(OrdersController.class).show(id);
              builder.relation("payment").uses(OrdersController.class).payment(id);
 	}
@@ -75,12 +77,13 @@ public class Order implements HypermediaResource {
 
 ## Client side
 
-If you use Restfulie to access such a resource, there will be one entry point and all it's interactions will be driven by hypermedia links:<br/><br/>
+When thinking in REST apis, it can imagine one (may a few) entry points, and then interact with the application using hypermedia links that were returned. Here is how to do it using the restfulie-java api:
+<br/><br/>
 	
-<pre>
-
-	//gettin an instance of restfulie
+<pre
+	//getting an instance of restfulie
 	Restfulie restfulie = Restfulie.custom();
+
 	//It will register the Order class on the XML media type, so that it will be able to convert it.
 	restfulie.getMediaTypes().register(new XmlMediaType().withTypes(Order.class))
 	
