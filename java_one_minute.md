@@ -32,7 +32,7 @@ At this example we will use an class to simulate the database, you can have it a
         }
 
    }
-<pre>
+</pre>
 
 Although the controller would generate our xml, it is not aware about the hypermedia links the resource contains.
 So we must configure our item object, for it to genereate which hypermedia links must be returned.
