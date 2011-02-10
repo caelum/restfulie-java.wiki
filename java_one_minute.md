@@ -56,8 +56,7 @@ So we must configure our item object, for it to genereate which hypermedia links
 </pre>
 
 ## Client side
-
-Now it's time to build a client. Put the restfulie's lib on your classpath. Let's make a request and print the xml items returned.
+First we need to create an class to represent the resource returned. As restulie uses XStream to marshall and unmarshall objects, we need to annotate informing an alias that will be matched on the xml.
 <pre>
   @XStreamAlias("item")
   public class Item {
@@ -69,6 +68,7 @@ Now it's time to build a client. Put the restfulie's lib on your classpath. Let'
   }
 </pre>
 
+First we gonna create an restfulie instance, through the custom() method. Register the XMLMediaType informing our Item class, so that it can marshall/unmarshall it for us.
 <pre>
   RestClient restfulie = Restfulie.custom();
   restfulie.getMediaTypes().register(new XMLMediaType().with(Item.class));
