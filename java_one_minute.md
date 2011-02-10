@@ -1,7 +1,7 @@
 # One minute tutorial
 Let's write an simple application, that render an item resource represented as xml. We will have one entry point that list all items, and which item will have an hypermedia link to render itself;
 
-# Server side
+## Server side
 Download VRaptor blank application, so that you have the server application with all jars configured and ready to start.
 First we will create a VRaptor controller, on it we will say which uri we may respond, and how will the items be returned.
 At this example we will use an class to simulate the database, you can have it at <a href='https://gist.github.com/817769'>Database.java<a/>.
@@ -53,4 +53,30 @@ So we must configure our item object, for it to genereate which hypermedia links
         builder.relation("self").uses(ItemsController.class).show(id);
    }
    }     
+</pre>
+
+## Client side
+
+Now it's time to build a client. Put the restfulie's lib on your classpath. Let's make a request and print the xml items returned.
+<pre>
+  @XStreamAlias("item")
+  public class Item {
+     private Integer id;
+     private String name;
+     private Double price;
+
+    //getters and setters
+  }
+</pre>
+
+<pre>
+  RestClient restfulie = Restfulie.custom();
+  restfulie.getMediaTypes().register(new XMLMediaType().with(Item.class));
+  Response response = Restfulie.at("http://localhost:8080/store/items").accetp("application/xml").get();
+  //printing the xml returned
+  System.out.println(response.getBody()); 
+  //retrieving our resource
+  Item item = response.getResource(); 
+  //following the hypermedia link, the resource() method is statically imported from 
+  resource(item).getLink("self").follow().get();  
 </pre>
