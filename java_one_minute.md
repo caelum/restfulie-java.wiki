@@ -1,8 +1,16 @@
 # One minute tutorial
-Let's write an simple application, that render an item resource represented as xml. We will have one entry point that list all items, and which item will have an hypermedia link to render itself;
 
-## Server side
+<p>This is a one minute guide to get you going with Restfulie Java.
+	As soon as you finish this example you are up to the next guide and then
+	move on to the features you want to explore more.</p>
+	
+## Configuring
+
+## Server side configuration
 Download VRaptor blank application, so that you have the server application with all jars configured and ready to start.
+
+
+## Server Controller
 First we will create a VRaptor controller, on it we will say which uri we may respond, and how will the items be returned.
 At this example we will use an class to simulate the database, you can have it at <a href='https://gist.github.com/817769'>Database.java<a/>.
 <pre>
@@ -36,6 +44,8 @@ At this example we will use an class to simulate the database, you can have it a
 
 Although the controller would generate our xml, it is not aware about the hypermedia links the resource contains.
 So we must configure our item object, for it to genereate which hypermedia links must be returned.
+
+## Hypermedia support
 <pre>
   public class Item implements HypermediaResource {
 
@@ -55,8 +65,11 @@ So we must configure our item object, for it to genereate which hypermedia links
    }     
 </pre>
 
-## Client side
-First we need to create an class to represent the resource returned. As restulie uses XStream to marshall and unmarshall objects, we need to annotate informing an alias that will be matched on the xml.
+## Client side configuration
+First we need to create an class to represent the resource returned. 
+
+## Client
+As restulie uses XStream to marshall and unmarshall objects, we need to annotate informing an alias that will be matched on the xml.
 <pre>
   @XStreamAlias("item")
   public class Item {
@@ -68,7 +81,8 @@ First we need to create an class to represent the resource returned. As restulie
   }
 </pre>
 
-First we gonna create an restfulie instance, through the custom() method. Register the XMLMediaType informing our Item class, so that it can marshall/unmarshall it for us.
+#Hypermedia navigation
+
 <pre>
   RestClient restfulie = Restfulie.custom();
   restfulie.getMediaTypes().register(new XMLMediaType().with(Item.class));
