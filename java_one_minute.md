@@ -7,7 +7,7 @@
 ## Configuring
 
 ## Server side configuration
-Download VRaptor blank application, so that you have the server application with all jars configured and ready to start.
+[Download](http://vraptor3.googlecode.com/files/vraptor-3.3.0.zip) VRaptor blank application, so that you have the server application with all jars configured and ready to start.
 
 
 ## Server Controller
