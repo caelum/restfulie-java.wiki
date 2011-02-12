@@ -70,19 +70,20 @@ So we must configure our item object, for it to genereate which hypermedia links
 </pre>
 
 Try requesting the /items uri on your browser. You'll see an xml like this:
+
 <list>
-<item>
-<id>1</id>
-<name>restfulie-book</name>
-<price>25.0</price>
-<atom:link rel="self" href="http://localhost:8080/mystore/items/1"/>
-</item>
-<item>
-<id>2</id>
-<name>restf in practice</name>
-<price>35.0</price>
-<atom:link rel="self" href="http://localhost:8080/mystore/items/2"/>
-</item>
+   <item>
+      <id>1</id>
+      <name>restfulie-book</name>
+      <price>25.0</price>
+      <atom:link rel="self" href="http://localhost:8080/mystore/items/1"/>
+   </item>
+   <item>
+      <id>2</id>
+      <name>restf in practice</name>
+      <price>35.0</price>
+      <atom:link rel="self" href="http://localhost:8080/mystore/items/2"/>
+    </item>
 </list>
 
 
