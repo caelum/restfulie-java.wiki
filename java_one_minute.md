@@ -9,14 +9,10 @@
 ## Server side configuration
 [Download](http://vraptor3.googlecode.com/files/vraptor-3.3.0.zip) VRaptor blank application, so that you have the server application with all jars configured and ready to start.
 After importing the application you have to add an context-param configuration at the web.xml so that hypermedia support is enabled.
-
   <context-param>
       <param-name>br.com.caelum.vraptor.packages</param-name>
       <param-value>br.com.caelum.vraptor.restfulie</param-value>
   </context-param>
-
-
-
 ## Server Controller
 First we will create a VRaptor controller, on it we will say which uri we may respond, and how will the items be returned.
 At this example we will use an class to simulate the database, you can have it at <a href='https://gist.github.com/817769'>Database.java<a/>.
