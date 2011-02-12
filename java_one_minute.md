@@ -8,6 +8,13 @@
 
 ## Server side configuration
 [Download](http://vraptor3.googlecode.com/files/vraptor-3.3.0.zip) VRaptor blank application, so that you have the server application with all jars configured and ready to start.
+After importing the application you have to add an context-param configuration at the web.xml so that hypermedia support is enabled.
+<pre>
+<context-param>
+    <param-name>br.com.caelum.vraptor.packages</param-name>
+    <param-value>br.com.caelum.vraptor.restfulie</param-value>
+  </context-param>
+</pre>
 
 
 ## Server Controller
