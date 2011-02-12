@@ -107,8 +107,8 @@ As restulie uses XStream to marshall and unmarshall objects, we need to annotate
 Here we are, ready to hypermdia navigation.
 <pre>
   RestClient restfulie = Restfulie.custom();
-  restfulie.getMediaTypes().register(new XMLMediaType().with(Item.class));
-  Response response = Restfulie.at("http://localhost:8080/myapp/items").accetp("application/xml").get();
+  restfulie.getMediaTypes().register(new XmlMediaType().withTypes(Item.class));
+  Response response = Restfulie.at("http://localhost:8080/myapp/items").accept("application/xml").get();
   //printing the xml returned
   System.out.println(response.getBody()); 
   //retrieving our resource
