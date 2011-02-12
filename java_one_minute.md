@@ -88,9 +88,9 @@ Try requesting the /items uri on your browser. You'll see an xml like this:
 
 
 ## Client side configuration
-First we need to create an class to represent the resource returned. 
+Download the Restfulie's jars and add to your classpath.
 
-## Client
+## Resource
 As restulie uses XStream to marshall and unmarshall objects, we need to annotate informing an alias that will be matched on the xml.
 <pre>
   @XStreamAlias("item")
@@ -104,11 +104,11 @@ As restulie uses XStream to marshall and unmarshall objects, we need to annotate
 </pre>
 
 #Hypermedia navigation
-
+Here we are, ready to hypermdia navigation.
 <pre>
   RestClient restfulie = Restfulie.custom();
   restfulie.getMediaTypes().register(new XMLMediaType().with(Item.class));
-  Response response = Restfulie.at("http://localhost:8080/store/items").accetp("application/xml").get();
+  Response response = Restfulie.at("http://localhost:8080/myapp/items").accetp("application/xml").get();
   //printing the xml returned
   System.out.println(response.getBody()); 
   //retrieving our resource
