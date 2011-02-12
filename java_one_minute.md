@@ -11,8 +11,8 @@
 After importing the application you have to add an context-param configuration at the web.xml so that hypermedia support is enabled.
 
 <context-param>
-    <param-name>br.com.caelum.vraptor.packages</param-name>
-    <param-value>br.com.caelum.vraptor.restfulie</param-value>
+  <param-name>br.com.caelum.vraptor.packages</param-name>
+  <param-value>br.com.caelum.vraptor.restfulie</param-value>
 </context-param>
 
 
