@@ -20,7 +20,7 @@ At this example we will use an class to simulate the database, you can have it a
         private final Result result;        
         private final Database database;
 
-        public ItemController(Result result){
+        public ItemsController(Result result){
            this.result = result;
            this.database = new Database();
         }
