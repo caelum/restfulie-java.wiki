@@ -80,7 +80,7 @@ public class Order implements HypermediaResource {
 When thinking in REST apis, it can imagine one (may a few) entry points, and then interact with the application using hypermedia links that were returned. Here is how to do it using the restfulie-java api:
 <br/><br/>
 	
-<pre
+<pre>
 	//getting an instance of restfulie
 	Restfulie restfulie = Restfulie.custom();
 
