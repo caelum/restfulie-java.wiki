@@ -11,7 +11,7 @@ Entry points are commonly defined through a resource retrieval or creation reque
 
 Most systems will create a request retrieval entry point, which can be accessed as:
 
-`city = Restfulie.at('http://localhost:3000/cities/5').get`
+Response response = Restfulie.at('http://localhost:3000/cities/5').get();`
 
 After that, the xml tree can be accessed and links followed. A typical city hypermedia file would be:
 
