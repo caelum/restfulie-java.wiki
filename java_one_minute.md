@@ -108,11 +108,10 @@ Here we are, ready to hypermdia navigation.
 <pre>
   RestClient restfulie = Restfulie.custom();
   restfulie.getMediaTypes().register(new XmlMediaType().withTypes(Item.class));
-  Response response = Restfulie.at("http://localhost:8080/myapp/items").accept("application/xml").get();
-  //printing the xml returned
-  System.out.println(response.getBody()); 
-  //retrieving our resource
-  Item item = response.getResource(); 
-  //following the hypermedia link, the resource() method is statically imported from 
-  resource(item).getLink("self").follow().get();  
+  Response response = restfulie.at("http://localhost:8080/mystore/items").accept("application/xml").get();
+  // retrieving our resource
+  List<Item> items = response.getResource();
+  // following the hypermedia link, the resource() method is statically
+  response = resource(items.get(0)).getLink("self").follow().get();
+  System.out.println(response.getContent()); 
 </pre>
