@@ -45,6 +45,9 @@ public class OrdersController {
       this.result = result;
     }
 
+
+    @Get
+   @Path("/items/{id}")
     public void show(Long id){
        Order order = new OrderDAO().load(id);
        // vraptor will serialize the order as an json() format
@@ -54,7 +57,7 @@ public class OrdersController {
 }
 </pre>
 
-VRaptor uses XStream to serialize the order object based on the given representation. Although XStream can easily generate it for us with any further configuration, we must configure our object to generate the hypermedia links. For it we need to implement the HypermediaResource interface.
+VRaptor uses XStream to serialize the order object based on the given representation. Although XStream can easily generate it for us without any further configuration, we must configure our object to generate the hypermedia links. For it we need to implement the HypermediaResource interface.
 
 <pre>
 public class Order implements HypermediaResource {
