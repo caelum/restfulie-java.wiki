@@ -15,9 +15,6 @@
    <td><a href="https://github.com/caelum/restfulie-java/wiki/java_client">Client</a></td>
  </tr>
  <tr>
-   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_client">Server</a></td>
- </tr>
- <tr>
    <td><a href="https://github.com/caelum/restfulie-java/wiki/java_content_negociation">Content Negociation</a></td>
  </tr>
  <tr>
