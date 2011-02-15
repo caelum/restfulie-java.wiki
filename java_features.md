@@ -13,7 +13,7 @@
 	when the server returns 503. The following code will retry the operation once by using this feature:</p>
 	
 <pre>
-Response response = Restfulie.at("uri").retryWhenUnavailable().get();
+Response response = Restfulie.at("uri").with(retryWhenUnavailable()).get();
 </pre>
 
 <h3>Custom request features</h3>
@@ -39,7 +39,7 @@ Response response = Restfulie.at("uri").retryWhenUnavailable().get();
 <p>After implementing it you just have to pass it so restfulie add it at the stack of features.</p>
 <pre>
 	//the method features can receive more than one feature
-	Restfulie.at("resource_uri").withFeature(MyFeatureRequest.class).get();
+	Restfulie.at("resource_uri").with(MyFeatureRequest.class).get();
 </pre>
 
 <h2>Response Features</h2>
@@ -49,7 +49,7 @@ Response response = Restfulie.at("uri").retryWhenUnavailable().get();
 <p>A common asked feature is to throw na error in case some specific response codes are returned. There is a sample feature that can be tweaked as required, that raises an exception when 300+ codes are returned. It's name is "ThrowError" and therefore to load it one only has to invoke it in the DSL:
 
 <pre>
-Response response = Restfulie.at(uri).throwError().get();
+Response response = Restfulie.at(uri).with(throwError()).get();
 </pre>
 
 <h3>History</h3>
@@ -58,7 +58,7 @@ Response response = Restfulie.at(uri).throwError().get();
 	it or customize it prior to sending the request again. To add it, simply load it into your DSL:</p>
 
 <pre>
-	Response response = Restfulie.at(uri).history().get();
+	Response response = Restfulie.at(uri).with(history()).get();
 	
 	# sends the request again
 	response.getRequestHistory().get(0);
@@ -70,7 +70,7 @@ Response response = Restfulie.at(uri).throwError().get();
 able to generate it.</p>
 
 <pre>
-	Product product = Restfulie.at("http://localhost:3000/product/2").connegWhenUnaccepted().get();
+	Product product = Restfulie.at("http://localhost:3000/product/2").with(connegWhenUnaccepted()).get();
 </pre>
 
 <h3>Custom request features</h3>
@@ -92,7 +92,7 @@ able to generate it.</p>
 <p>And then pass it so restfulie add it at the stack of features.</p>
 <pre>
 	//the method features can receive more than one feature
-	Restfulie.at("resource_uri").withFeature(MyFeatureResponse.class,OtherFeatureResponse.class).get();
+	Restfulie.at("resource_uri").with(MyFeatureResponse.class).with(OtherFeatureResponse.class).get();
 </pre>
 
 
