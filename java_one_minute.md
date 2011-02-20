@@ -104,7 +104,7 @@ As restulie uses XStream to marshall and unmarshall objects, we need to annotate
 </pre>
 
 #Hypermedia navigation
-Here we are, ready to hypermdia navigation.
+Here we are, ready to hypermedia navigation.
 <pre>
   RestClient restfulie = Restfulie.custom();
   restfulie.getMediaTypes().register(new XmlMediaType().withTypes(Item.class));
