@@ -21,6 +21,9 @@
    <td><a href="https://github.com/caelum/restfulie-java/wiki/java_hypermedia">Hypermedia</a></td>
  </tr>
  <tr>
+   <td><a href="https://github.com/caelum/restfulie-java/wiki/java_opensearch">Opensearch</a></td>
+ </tr>
+ <tr>
    <td><a href="https://github.com/caelum/restfulie-java/wiki/java_features">Features</a></td>
  </tr>
 </table>
