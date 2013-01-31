@@ -93,6 +93,7 @@ restfulie.getMediaTypes().register(new XmlMediaType().withTypes(Order.class))
 	
 //retrieves the resource through GET: the entry point
 Response response = restfulie.at("entry point").accept("application/xml").get();
+
 //the resource method understand the xml and return the Order object previous registered	
 Order order = response.getResource();
 	
