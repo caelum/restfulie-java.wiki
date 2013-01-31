@@ -19,7 +19,7 @@ Or an <b>example</b> of a valid json representation with hypermedia:
 { "order" : 
   { "name" : "rails training",
     "description" : "rest training",
-    "price" : "512.45"
+    "price" : "512.45",
     "links" : 
     {  "link" : { "rel" : "self", "href" : "http://www.caelum.com.br/orders/1"},
        "link" : { "rel" : "payment", "href" : "http://www.caelum.com.br/orders/1/payment"}
