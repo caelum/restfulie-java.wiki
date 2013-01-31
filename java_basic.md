@@ -3,28 +3,28 @@
 A Restful application should support hypermedia content, and following this constraint, a typical resource representing an order in xml would add controls (links or forms) so clients can navigate through your service protocol (in this case, make a payment):
 
 ```xml
-	<order xmlns:atom="http://www.w3.org/2005/Atom">
-		<name>rails training</name>
-		<description>REST training</description>
-		<price>512.45</price>price>
-		<atom:link rel="self" href="http://www.caelum.com.br/orders/1" />
-		<atom:link rel="payment" href="http://www.caelum.com.br/orders/1/payment" />
-	</order>
+<order xmlns:atom="http://www.w3.org/2005/Atom">
+  <name>rails training</name>
+  <description>REST training</description>
+  <price>512.45</price>price>
+  <atom:link rel="self" href="http://www.caelum.com.br/orders/1" />
+  <atom:link rel="payment" href="http://www.caelum.com.br/orders/1/payment" />
+</order>
 ```
 
 Here the order is represented through a typical application/xml file, but it has something extra: controls that allows clients to decide what to do next.
 Or an <b>example</b> of a valid json representation with hypermedia:
 
 ```json
-{ "order" : {
-		"name" : "rails training",
-		"description" : "rest training",
-		"price" : "512.45"
-		"links" : {
-			"link" : { "rel" : "self", "href" : "http://www.caelum.com.br/orders/1"},
-			"link" : { "rel" : "payment", "href" : "http://www.caelum.com.br/orders/1/payment"}
-		}
-	}
+{ "order" : 
+  { "name" : "rails training",
+    "description" : "rest training",
+    "price" : "512.45"
+    "links" : 
+    {  "link" : { "rel" : "self", "href" : "http://www.caelum.com.br/orders/1"},
+       "link" : { "rel" : "payment", "href" : "http://www.caelum.com.br/orders/1/payment"}
+    }
+  }
 }
 ```
 
