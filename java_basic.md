@@ -6,7 +6,7 @@ A Restful application should support hypermedia content, and following this cons
 <order xmlns:atom="http://www.w3.org/2005/Atom">
   <name>rails training</name>
   <description>REST training</description>
-  <price>512.45</price>price>
+  <price>512.45</price>
   <atom:link rel="self" href="http://www.caelum.com.br/orders/1" />
   <atom:link rel="payment" href="http://www.caelum.com.br/orders/1/payment" />
 </order>
